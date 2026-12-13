@@ -50,19 +50,33 @@ export default function Character({ isProjectView }) {
       }, CHARACTER_IDLE_DELAY);
     };
 
+    const isIgnoredHorizontalTarget = (target) =>
+      target instanceof Element && Boolean(target.closest("[data-character-ignore]"));
+
+    const onWheel = (event) => {
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      if (event.shiftKey && isIgnoredHorizontalTarget(event.target)) return;
+      markActive();
+    };
+
+    const onTouch = (event) => {
+      if (isIgnoredHorizontalTarget(event.target)) return;
+      markActive();
+    };
+
     const onNavKey = (event) => {
       if (NAV_KEYS.has(event.key)) markActive();
     };
 
     const onScroll = () => {
-      markActive();
-
       const currentScrollY = window.scrollY;
       const delta = currentScrollY - prevScrollY;
       const rawDelta = Math.abs(delta);
       prevScrollY = currentScrollY;
 
       if (rawDelta === 0) return;
+
+      markActive();
 
       if (delta > 0) {
         flipper.classList.remove("character-flipper--back");
@@ -89,16 +103,16 @@ export default function Character({ isProjectView }) {
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("wheel", markActive, { passive: true });
-    window.addEventListener("touchstart", markActive, { passive: true });
-    window.addEventListener("touchmove", markActive, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("touchstart", onTouch, { passive: true });
+    window.addEventListener("touchmove", onTouch, { passive: true });
     window.addEventListener("keydown", onNavKey);
 
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("wheel", markActive);
-      window.removeEventListener("touchstart", markActive);
-      window.removeEventListener("touchmove", markActive);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouch);
+      window.removeEventListener("touchmove", onTouch);
       window.removeEventListener("keydown", onNavKey);
       hopper.removeEventListener("animationend", onHopEnd);
       if (idleTimer) clearTimeout(idleTimer);

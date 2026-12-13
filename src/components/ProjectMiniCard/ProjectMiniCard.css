@@ -1,0 +1,105 @@
+.project-mini {
+  flex: 0 0 auto;
+  width: var(--mini-card-width, 176px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.project-mini:focus-visible {
+  outline: 3px dashed var(--color-project-title);
+  outline-offset: 6px;
+}
+
+.project-mini__frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px dashed rgba(255, 255, 255, 0.24);
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.03);
+  transform-origin: top center;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-mini__frame {
+    transition:
+      transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+}
+
+.project-mini__pin {
+  position: absolute;
+  z-index: 3;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.project-mini__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.project-mini__title {
+  font-family: var(--font-sharpie);
+  font-size: 1.55rem;
+  line-height: 1.08;
+  margin: 0;
+  text-align: center;
+  color: var(--color-project-title);
+  opacity: 0.88;
+  letter-spacing: 1px;
+  max-width: 100%;
+  transition: opacity 0.2s ease;
+}
+
+@media (hover: hover) {
+  .project-mini:hover .project-mini__frame {
+    border-color: rgba(0, 240, 255, 0.45);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.24);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .project-mini:hover .project-mini__frame {
+      transform: rotate(-2deg) translateY(2px);
+    }
+  }
+
+  .project-mini:hover .project-mini__title,
+  .project-mini:focus-visible .project-mini__title {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .project-mini__pin {
+    width: 24px;
+  }
+
+  .project-mini__title {
+    font-size: 1.35rem;
+  }
+}

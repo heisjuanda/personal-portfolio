@@ -21,6 +21,7 @@
  *                 drives both the Article schema and the sitemap's lastmod,
  *                 which Google only trusts while it stays accurate
  *   order         position on the home list (1 = first)
+ *   featured      true = large home card; absent = small carousel card (aim for 3 featured)
  *   hook          one line under the name on the home card: what it is and the payoff (≤ 70 chars)
  */
 export const PROJECTS_DATA = [
@@ -29,7 +30,8 @@ export const PROJECTS_DATA = [
     id: "angie-nails",
     name: "AC Luxury Aesthetics",
     nickname: "Angie Nails",
-    order: 3,
+    order: 2,
+    featured: true,
     hook: "Serverless booking platform & catalog on Cloudflare Python Workers",
     title: "AC Luxury Aesthetics: serverless booking platform and client portal on Cloudflare Workers and D1",
     seoTitle: "Serverless Booking Platform with Cloudflare Python Workers & D1: Case Study",
@@ -250,7 +252,8 @@ export const PROJECTS_DATA = [
     // project card data
     id: "josh-wood-colour",
     name: "Josh Wood Colour",
-    order: 4,
+    order: 1,
+    featured: true,
     hook: "Headless Shopify store made ~20% faster for a UK brand",
     title: "Josh Wood Colour: a headless Shopify storefront rebuilt with Gatsby 5 and Storyblok",
     seoTitle: "Headless Shopify Store with Gatsby & Storyblok: Case Study",
@@ -429,7 +432,7 @@ export const PROJECTS_DATA = [
     // project card data
     id: "juandabot",
     name: "Juanda Bot",
-    order: 2,
+    order: 4,
     hook: "Telegram assistant for students, running 24/7 on n8n and Groq",
     title: "Juanda Bot: a Telegram AI assistant built with Python, n8n, Ollama and Groq",
     seoTitle: "Telegram AI Assistant: n8n, Ollama & Groq (How I Built It)",
@@ -1100,7 +1103,8 @@ export const PROJECTS_DATA = [
     // project card data
     id: "thesis",
     name: "My Thesis",
-    order: 1,
+    order: 3,
+    featured: true,
     hook: "AI trainer for public speaking and debate, 95% usability approval",
     title: "Building an AI public speaking and debate trainer with FastAPI, React, Whisper and Llama 3",
     nickname: "My Thesis",
