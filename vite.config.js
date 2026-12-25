@@ -7,14 +7,19 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 export default defineConfig({
   plugins: [react(), compression({ algorithm: 'brotli' }), cloudflare()],
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         // src/utils/loadMotion.js imports gsap, ScrollTrigger and lenis
-        // together, so keep them in one chunk instead of the three Rollup
+        // together, so keep them in one chunk instead of the three Rolldown
         // would emit per dynamic import. They are always fetched at the same
         // moment, and one request beats three.
-        manualChunks(id) {
-          if (/node_modules[/\\](gsap|lenis)[/\\]/.test(id)) return 'motion';
+        codeSplitting: {
+          groups: [
+            {
+              name: 'motion',
+              test: /node_modules[/\\](gsap|lenis)[/\\]/,
+            },
+          ],
         },
       },
     },
