@@ -936,7 +936,7 @@ export const PROJECTS_DATA = [
     // project details
     year: "2026",
     datePublished: "2026-06-20",
-    dateModified: "2026-09-22",
+    dateModified: "2026-12-25",
     timeline: { start: "2026-06", end: null },
     status: "live",
     category: "Frontend · Design",
@@ -1002,9 +1002,9 @@ export const PROJECTS_DATA = [
         context: "Google PageSpeed Insights: performance, accessibility, best practices and SEO",
       },
       {
-        value: "93",
-        label: "PageSpeed mobile performance",
-        context: "Accessibility, best practices and SEO at 100 on mobile",
+        value: "100",
+        label: "PageSpeed mobile, all four categories",
+        context: "Google PageSpeed Insights: performance, accessibility, best practices and SEO",
       },
     ],
     learnings: [
