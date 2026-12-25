@@ -1,3 +1,4 @@
+import Picture from "../Picture/Picture";
 import { SIDE } from "../../constants/constants";
 
 import "./AnimatedElement.css";
@@ -21,8 +22,9 @@ export default function AnimatedElement({
         aria-controls={`about-${value}`}
         data-value={value}
       >
-        <img
+        <Picture
           src={imageSrc}
+          sizes="(min-width: 1920px) 170px, (min-width: 1400px) 150px, 120px"
           alt={alt}
           loading="lazy"
           draggable={false}

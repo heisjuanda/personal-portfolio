@@ -1,3 +1,4 @@
+import Picture from "../../components/Picture/Picture";
 import IMAGES from "../data/projects.images.js";
 
 const IMAGE_ROOT = "/images/projects";
@@ -58,7 +59,7 @@ export default function Figure({
           onClick={onOpen ? () => onOpen({ ...figure, ...img }) : undefined}
           aria-label={`Open ${figure.caption ?? figure.alt} at full size`}
         >
-          <img
+          <Picture
             src={img.src}
             srcSet={img.srcSet}
             sizes={sizes}

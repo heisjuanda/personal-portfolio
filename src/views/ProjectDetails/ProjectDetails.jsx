@@ -8,6 +8,7 @@ import { getSeoForPath } from "../../routes.seo.js";
 import Character from "../../components/Character/Character.jsx";
 import SmoothScroll from "../../components/SmoothScroll/SmoothScroll.jsx"
 import PaperContainer from "../../components/PaperContainer/PaperContainer.jsx";
+import Picture from "../../components/Picture/Picture.jsx";
 import { scrollToSection, scrollToTop } from "../../utils/smoothScroll.js";
 import Figure from "./Figure.jsx";
 import Diagram from "./Diagram.jsx";
@@ -141,7 +142,7 @@ export default function ProjectDetails() {
             {heroFigure && (
               <div className="project-details__vignette" aria-hidden="true">
                 <div className="pd-tape pd-tape--top-left" />
-                <img src={`/${project.realSrc}`} alt="" width="160" loading="lazy" decoding="async" />
+                <Picture src={project.realSrc} sizes="160px" alt="" loading="lazy" />
               </div>
             )}
             <span className="project-details__meta-tag">
@@ -492,13 +493,14 @@ export default function ProjectDetails() {
                         to={`/projects/${relatedProject.id}`}
                         className="pd-related-card"
                       >
-                        <img
-                          src={`/${relatedProject.blueprintSrc}`}
+                        <Picture
+                          src={relatedProject.blueprintSrc}
+                          sizes="(max-width: 768px) 76px, 96px"
                           alt=""
                           className="pd-related-card__img"
                           loading="lazy"
-                          width="400"
-                          height="400"
+                          width="96"
+                          height="96"
                         />
                         <span className="pd-related-card__body">
                           <span className="pd-related-card__name">{relatedProject.name}</span>

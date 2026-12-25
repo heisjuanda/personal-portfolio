@@ -54,6 +54,7 @@
     transform: translateX(-50%);
     z-index: 1;
     width: 250px;
+    height: auto;
     opacity: 0.8;
     pointer-events: none;
   }
@@ -235,6 +236,7 @@
 
   & .about__polaroid-img {
     width: 400px;
+    height: auto;
     position: absolute;
     top: 20%;
     left: 5%;

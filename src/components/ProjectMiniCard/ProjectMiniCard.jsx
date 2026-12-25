@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
+import Picture from "../Picture/Picture";
 import "./ProjectMiniCard.css";
 
 export default function ProjectMiniCard({
@@ -50,8 +51,9 @@ export default function ProjectMiniCard({
           decoding="async"
           draggable={false}
         />
-        <img
+        <Picture
           src={blueprintSrc ?? realSrc}
+          sizes="176px"
           alt={isClone ? "" : `Blueprint sketch of ${name}`}
           className="project-mini__img"
           width="176"

@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import AnimatedElement from "../../components/AnimatedElement/AnimatedElement.jsx";
 import Door from "../../components/Door/Door.jsx";
 import AnimatedPaper from "../../components/AnimatedPaper/AnimatedPaper.jsx";
+import Picture from "../../components/Picture/Picture.jsx";
 import DoodleArrow from "../../svg/DoodleArrow/DoodleArrow.jsx";
 import DoodlePlane from "../../svg/DoodlePlane/DoodlePlane.jsx";
 import DoodleHeadset from "../../svg/DoodleHeadset/DoodleHeadset.jsx";
@@ -146,9 +147,10 @@ export default function About() {
               onClick={handlePaperOpen}
               value={laptopValue}
             />
-            <img
+            <Picture
               className="about__secondary-image"
               src="images/about/desk.avif"
+              sizes="(max-width: 480px) 200px, (min-width: 1920px) 340px, (min-width: 1400px) 300px, 250px"
               alt=""
               loading="lazy"
               draggable={false}
@@ -201,9 +203,10 @@ export default function About() {
               onClick={handlePaperOpen}
               value={chairValue}
             />
-            <img
+            <Picture
               className="about__secondary-image"
               src="images/about/rug.avif"
+              sizes="(max-width: 480px) 200px, (min-width: 1920px) 340px, (min-width: 1400px) 300px, 250px"
               alt=""
               loading="lazy"
               draggable={false}
@@ -229,9 +232,10 @@ export default function About() {
             </div>
           </div>
           <div className="about__window-stack" aria-hidden="true">
-            <img
+            <Picture
               className="about__window-img"
               src="images/about/window.avif"
+              sizes="(max-width: 768px) 200px, (min-width: 1920px) 420px, (min-width: 1400px) 370px, 310px"
               alt=""
               width="300"
               height="323"
@@ -258,9 +262,10 @@ export default function About() {
         </section>
 
         <section className="about__section about__section--gym">
-          <img
+          <Picture
             className="about__polaroid-img"
             src="images/about/polaroid.avif"
+            sizes="(max-width: 768px) 300px, (min-width: 1920px) 520px, (min-width: 1400px) 470px, 400px"
             alt=""
             aria-hidden="true"
             loading="lazy"

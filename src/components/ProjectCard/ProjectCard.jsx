@@ -1,6 +1,7 @@
 import { useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import PaperContainer from "../PaperContainer/PaperContainer";
+import Picture from "../Picture/Picture";
 import useReducedMotion from "../../hooks/useReducedMotion.js";
 import { loadMotion } from "../../utils/loadMotion.js";
 import "./ProjectCard.css";
@@ -66,8 +67,9 @@ export default function ProjectCard({ id, name, hook, stack, realSrc, blueprintS
               loading="lazy"
               draggable={false}
             />
-            <img
+            <Picture
               src={realSrc}
+              sizes="(max-width: 340px) 100vw, 300px"
               alt={name}
               className="blueprint-card__img blueprint-card__img--sketch"
               draggable={false}
@@ -75,9 +77,10 @@ export default function ProjectCard({ id, name, hook, stack, realSrc, blueprintS
             />
 
             <div ref={revealRef} className="blueprint-card__reveal">
-              <img
+              <Picture
                 ref={realImageRef}
                 src={blueprintSrc}
+                sizes="(max-width: 340px) 100vw, 300px"
                 alt={`Blueprint sketch of ${name}`}
                 className="blueprint-card__img blueprint-card__img--real"
                 draggable={false}

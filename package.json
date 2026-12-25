@@ -11,7 +11,8 @@
     "deploy:staging": "npm run build && wrangler deploy --name personal-portfolio-staging",
     "doctor": "npx react-doctor@latest",
     "generate:banners": "node scripts/generate-banners.mjs",
-    "generate:cv": "node scripts/generate-cv.mjs"
+    "generate:cv": "node scripts/generate-cv.mjs",
+    "generate:images": "node scripts/make-responsive-images.mjs"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.43.0",
