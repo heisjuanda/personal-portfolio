@@ -1,6 +1,5 @@
-import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { brotliCompressSync, constants as zlib, gzipSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
 
 import { SEO_ROUTES } from "../src/routes.seo.js";
@@ -46,21 +45,6 @@ function outputFileFor(pathname) {
   return `${pathname.replace(/^\//, "")}.html`;
 }
 
-function writeWithSidecars(relativePath, html) {
-  const target = resolve(CLIENT_DIR, relativePath);
-  mkdirSync(dirname(target), { recursive: true });
-  writeFileSync(target, html, "utf8");
-
-  const bytes = Buffer.from(html, "utf8");
-  writeFileSync(
-    `${target}.br`,
-    brotliCompressSync(bytes, {
-      params: { [zlib.BROTLI_PARAM_QUALITY]: 11, [zlib.BROTLI_PARAM_SIZE_HINT]: bytes.length },
-    }),
-  );
-  writeFileSync(`${target}.gz`, gzipSync(bytes, { level: 9 }));
-}
-
 const targets = [...Object.keys(SEO_ROUTES), NOT_FOUND_PATH];
 
 for (const pathname of targets) {
@@ -78,13 +62,10 @@ for (const pathname of targets) {
 
   const html = template.replace(ROOT_PLACEHOLDER, `<div id="root">${markup}</div>`);
   const file = outputFileFor(pathname);
-  writeWithSidecars(file, html);
+  const target = resolve(CLIENT_DIR, file);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, html, "utf8");
 
   const words = markup.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   console.log(`  prerender: ${pathname.padEnd(28)} -> ${file.padEnd(30)} ${words} words`);
-}
-
-for (const leftover of ["index.html.br.tmp", "index.html.gz.tmp"]) {
-  const p = resolve(CLIENT_DIR, leftover);
-  if (existsSync(p)) unlinkSync(p);
 }

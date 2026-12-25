@@ -19,7 +19,6 @@
     "pdfkit": "^0.21.0",
     "react-doctor": "^0.9.4",
     "vite": "^8.4.6",
-    "vite-plugin-compression2": "^2.5.3",
     "wrangler": "^4.177.0"
   },
   "dependencies": {
